@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getTotalStars, LEVELS } from "../utils/constants";
 import { fetchRecentAttempts, fetchWeeklyStats } from "../utils/cloudSync";
+import KokoChatHistory from "../components/KokoChatHistory";
 
 function getModuleTitle(moduleId) {
   for (const level of Object.values(LEVELS)) {
@@ -329,6 +330,8 @@ export default function DashboardScreen({ child, progress, onBack, isPlus }) {
               )}
             </div>
           )}
+
+          <KokoChatHistory childId={child.id} />
 
           {recentAttempts.length === 0 && (
             <div className="dash-empty">

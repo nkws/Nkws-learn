@@ -18,6 +18,7 @@ import RewardVideosScreen from "./screens/RewardVideosScreen";
 import WritingPracticeScreen from "./screens/WritingPracticeScreen";
 import SentenceWritingScreen from "./screens/SentenceWritingScreen";
 import ListeningScreen from "./screens/ListeningScreen";
+import KokoChatScreen from "./screens/KokoChatScreen";
 import { getPaper } from "./topics/mockpapers";
 import { useAuth } from "./contexts/AuthContext";
 import { getSubjectsForLevel, getTotalStars } from "./utils/constants";
@@ -35,6 +36,7 @@ import {
   createPortalSession,
 } from "./utils/cloudSync";
 import { saveRewardPool } from "./utils/rewardVideos";
+import { fetchKokoChatEnabled } from "./utils/kokoChat";
 
 export default function App() {
   const { user, loading, signOut, isConfigured } = useAuth();
@@ -45,6 +47,7 @@ export default function App() {
   const [activeChild, setActiveChild] = useState(null);
   const [childrenLoaded, setChildrenLoaded] = useState(false);
   const [isPlus, setIsPlus] = useState(false);
+  const [kokoChatEnabled, setKokoChatEnabled] = useState(false);
 
   // Nav state — always start at home
   const [screen, setScreen] = useState("home");
@@ -76,6 +79,14 @@ export default function App() {
       }
     });
     return () => { cancelled = true; setChildrenLoaded(false); setIsPlus(false); };
+  }, [user]);
+
+  // 和Koko聊天 is only shown to accounts the server allows
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    fetchKokoChatEnabled().then((ok) => { if (!cancelled) setKokoChatEnabled(ok); });
+    return () => { cancelled = true; setKokoChatEnabled(false); };
   }, [user]);
 
   // Cloud sync: save progress when it changes (if child selected)
@@ -308,6 +319,10 @@ export default function App() {
     return <ListeningScreen activeChild={activeChild} user={user} onBack={() => setScreen("home")} />;
   }
 
+  if (screen === "koko-chat" && kokoChatEnabled && activeChild) {
+    return <KokoChatScreen activeChild={activeChild} onBack={() => setScreen("home")} />;
+  }
+
   if (screen === "spelling-test" && activeSpellingListId) {
     return (
       <SpellingTestScreen
@@ -459,6 +474,7 @@ export default function App() {
       onCharacterWriting={() => setScreen("writing")}
       onSentenceWriting={() => setScreen("sentence-writing")}
       onListening={() => setScreen("listening")}
+      onKokoChat={kokoChatEnabled && activeChild ? () => setScreen("koko-chat") : undefined}
       onEnglishSpelling={() => {
         setActiveSpellingLang("en");
         setActiveSpellingKind("spelling");

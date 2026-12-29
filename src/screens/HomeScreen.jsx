@@ -17,7 +17,7 @@ const LEVELS = [
 
 const SUBJECTS_PREVIEW = ["Math", "English", "Science", "Chinese"];
 
-export default function HomeScreen({ progress, activeChild, user, isPlus, onSelectLevel, onDashboard, onSwitchChild, onManageSubscription, onSignOut, onSignIn, onAbout, onHowTo, onRewardVideos, onCharacterWriting, onSentenceWriting, onListening, onEnglishSpelling, onChineseDictation, onPinyinPractice }) {
+export default function HomeScreen({ progress, activeChild, user, isPlus, onSelectLevel, onDashboard, onSwitchChild, onManageSubscription, onSignOut, onSignIn, onAbout, onHowTo, onRewardVideos, onCharacterWriting, onSentenceWriting, onListening, onKokoChat, onEnglishSpelling, onChineseDictation, onPinyinPractice }) {
   const totalStars = getTotalStars(progress.moduleStars || {});
   const streak = loadStreak();
   const [showUpgrade, setShowUpgrade] = useState(false);
@@ -74,6 +74,21 @@ export default function HomeScreen({ progress, activeChild, user, isPlus, onSele
         <>
           <p className="home-pick-label">华语 Chinese</p>
           <div className="topic-list">
+            {onKokoChat && (
+              <button
+                className="topic-card spelling-home-tile"
+                onClick={onKokoChat}
+              >
+                <span className="topic-icon">🗣️</span>
+                <div className="topic-info">
+                  <h2 className="topic-title">和Koko聊天 Chat with Koko</h2>
+                  <p className="topic-desc">
+                    用华语跟Koko说说话。
+                  </p>
+                </div>
+                <span className="topic-arrow">›</span>
+              </button>
+            )}
             {onCharacterWriting && (
               <button
                 className="topic-card spelling-home-tile"

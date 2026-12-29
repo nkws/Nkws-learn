@@ -106,9 +106,9 @@ export function useTTS(lang = "en") {
     return utterance;
   }, []);
 
-  const speak = useCallback((text, choices, { cancel = true } = {}) => {
+  const speak = useCallback((text, choices, { cancel = true, onEnd } = {}) => {
     const synth = window.speechSynthesis;
-    if (!synth) return;
+    if (!synth) { onEnd?.(); return; }
     if (cancel) synth.cancel();
 
     // Add a pause before queued messages so they don't run together
@@ -130,7 +130,9 @@ export function useTTS(lang = "en") {
 
     const doSpeak = () => {
       sentences.forEach((sentence, i) => {
-        synth.speak(makeUtterance(sentence));
+        const utterance = makeUtterance(sentence);
+        if (onEnd && i === sentences.length - 1) utterance.onend = onEnd;
+        synth.speak(utterance);
         // Add a pause between sentences (especially between reply and next question)
         if (i < sentences.length - 1) {
           const gap = new SpeechSynthesisUtterance(" ");
