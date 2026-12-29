@@ -8,10 +8,11 @@
     "build": "vite build",
     "lint": "eslint .",
     "validate": "node scripts/validate-questions.mjs",
-    "test": "node scripts/test-spelling-merge.mjs && node scripts/test-reward-videos.mjs && node scripts/test-writing-schedule.mjs && node scripts/test-writing-queue.mjs",
+    "test": "node scripts/test-spelling-merge.mjs && node scripts/test-reward-videos.mjs && node scripts/test-writing-schedule.mjs && node scripts/test-writing-queue.mjs && node scripts/test-koko-chat.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@sentry/react": "^10.50.0",
     "@stripe/stripe-js": "^9.2.0",
     "@supabase/supabase-js": "^2.103.0",
